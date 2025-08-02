@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el Amor de Mi Vida 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES CSS --- */
+        :root {
+            --primary-color: #ff6b9d;
+            --secondary-color: #f8e1e7;
+            --accent-color: #ffd1dc;
+            --text-color: #4a4a4a;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);
+        }
+
+        /* --- RESET Y ESTILOS BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- PARTÍCULAS DE FONDO --- */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.7; }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hearts" patternUnits="userSpaceOnUse" width="20" height="20"><path d="M10,6.5C10,6.5 8.5,5 7,5C5.5,5 4,6.5 4,8C4,9.5 5.5,11 7,11C8.5,11 10,9.5 10,8C10,6.5 10,6.5 10,6.5Z" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+            margin: 30px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- CONTADOR DE DÍAS --- */
+        .days-counter {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 50px 0;
+            text-align: center;
+            animation: slideInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline {
+            padding: 80px 0;
+            background: var(--secondary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .memory-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .memory-date {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .memory-description {
+            font-style: italic;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- RAZONES SECTION --- */
+        .reasons {
+            padding: 80px 0;
+            background: var(--gradient);
+        }
+
+        .reasons-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        #reason-text {
+            font-size: 1.3rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--secondary-color);
+            border-radius: 15px;
+            color: var(--text-color);
+            font-style: italic;
+        }
+
+        #reason-btn {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        #reason-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- CANCIÓN SECTION --- */
+        .song-section {
+            padding: 80px 0;
+            background: var(--secondary-color);
+        }
+
+        .song-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .song-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .song-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .song-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .song-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .song-description {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .song-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient);
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .song-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- QR CODE SECTION --- */
+        .qr-container {
+            margin-top: 50px;
+        }
+
+        .qr-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .qr-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .qr-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .qr-description {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .qr-code {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .qr-code img {
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .qr-download-btn {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qr-download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- CARTA SECTION --- */
+        .letter-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .letter-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--secondary-color);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .letter-content::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .letter-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-color);
+            text-align: justify;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.2);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .counter-number {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .memories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .letter-content {
+                padding: 30px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        /* --- SCROLL ANIMATIONS --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- LOADING ANIMATION --- */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .heart-loader {
+            width: 50px;
+            height: 50px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <i class="fas fa-heart heart-loader" style="color: white; font-size: 3rem;"></i>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Para el Amor de Mi Vida</h1>
+                <p class="hero-subtitle">Cada día contigo es un nuevo capítulo de nuestra historia de amor</p>
+                <img src="foto-principal.jpg" alt="Nuestra foto principal" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Days Counter -->
+    <section class="days-counter fade-in">
+        <div class="container">
+            <h2>Nuestro Tiempo Juntos</h2>
+            <span class="counter-number" id="days-counter">0</span>
+            <p>días de amor, risas y aventuras</p>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <div class="container">
+            <h2 class="section-title">Nuestra Historia en Momentos</h2>
+            <div class="memories-grid">
+                <div class="memory-card fade-in">
+                    <img src="recuerdo1.jpg" alt="Recuerdo 1" class="memory-image">
+                    <div class="memory-date">11 de Febrero, 2024</div>
+                    <p class="memory-description">"El día que nuestros caminos se cruzaron. No sabía que mi vida estaba a punto de cambiar para siempre. Tu sonrisa iluminó mi mundo desde el primer momento."</p>
+                </div>
+                <div class="memory-card fade-in">
+                    <img src="image8.jpg" alt="Recuerdo 2" class="memory-image">
+                    <div class="memory-date">15 de Febrero, 2025</div>
+                    <p class="memory-description">"Nuestro primer viaje juntos. Cada segundo a tu lado fue una aventura. Descubrimos que juntos podemos conquistar el mundo."</p>
+                </div>
+                <div class="memory-card fade-in">
+                    <img src="aniversario.jpg" alt="Recuerdo 3" class="memory-image">
+                    <div class="memory-date">15 de Febrero, 2024</div>
+                    <p class="memory-description">"Nuestro primer Aniversario. Cada momento contigo es más especial que el anterior. Eres mi universario de todos los días."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section class="reasons">
+        <div class="container">
+            <div class="reasons-content fade-in">
+                <h2 class="section-title">Una Nueva Razón para Amarte</h2>
+                <div id="reason-text">Presiona el botón para descubrir una razón especial...</div>
+                <button id="reason-btn">
+                    <i class="fas fa-heart"></i> ¡Dame una razón! ❤️
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Song Section -->
+    <section class="song-section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Canción 🎵</h2>
+            <div class="song-container fade-in">
+                <div class="song-card">
+                    <div class="song-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 class="song-title">Nuestra Canción Especial</h3>
+                    <p class="song-description">La melodía que nos une y nos hace recordar cada momento especial juntos</p>
+                    <a href="https://www.youtube.com/watch?v=_4nd_A9h2Lc" target="_blank" class="song-link">
+                        <i class="fab fa-youtube"></i>
+                        Reproducir en YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- QR Code Section -->
+            <div class="qr-container fade-in">
+                <div class="qr-card">
+                    <h3 class="qr-title">Escanea Nuestra Historia 💕</h3>
+                    <p class="qr-description">Comparte este QR con Laura para que pueda acceder a tu regalo especial</p>
+                    <div class="qr-code" id="qr-code">
+                        <!-- El QR se generará automáticamente -->
+                    </div>
+                    <button class="qr-download-btn" onclick="downloadQR()">
+                        <i class="fas fa-download"></i>
+                        Descargar QR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="letter-section">
+        <div class="container">
+            <div class="letter-content fade-in">
+                <h2 class="section-title">Mi Carta Para Ti 💌</h2>
+                <div class="letter-text">
+                    <p>Mi amor,</p>
+                    <p>Si estás leyendo esto, es porque quería encontrar una forma especial de decirte cuánto significas para mí. Cada día contigo es un regalo que atesoro con todo mi corazón.</p>
+                    <p>Eres mi inspiración, mi alegría y mi puerto seguro. Contigo he aprendido que el amor verdadero existe y que juntos podemos superar cualquier obstáculo que la vida nos ponga en el camino.</p>
+                    <p>Tu sonrisa ilumina mis días más oscuros, tu risa es la música más hermosa que he escuchado, y tu amor me hace sentir que puedo conquistar el mundo.</p>
+                    <p>Gracias por ser exactamente quien eres, por aceptarme tal como soy, y por hacer que cada día sea una nueva aventura llena de amor y risas.</p>
+                    <p>Te amo más de lo que las palabras pueden expresar, y cada día te amo un poco más.</p>
+                    <div class="letter-signature">
+                        Con todo mi amor,<br>
+                        Santiii ❤️
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    Hecho con 💖 por Santiii 
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fas fa-heart"></i></a>
+                    <a href="#" class="social-link"><i class="fas fa-star"></i></a>
+                    <a href="#" class="social-link"><i class="fas fa-moon"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT FUNCTIONS ---
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 2000);
+        });
+
+        // Create Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Days Counter
+        function calculateDays() {
+            // Cambia esta fecha por la fecha de cuando se conocieron o empezaron su relación
+            const startDate = new Date('2024-02-11');
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            // Animate counter
+            let current = 0;
+            const target = diffDays;
+            const increment = target / 100;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                document.getElementById('days-counter').textContent = Math.floor(current);
+            }, 20);
+        }
+
+                // Reasons Array
+        const reasons = [
+            "Por lo hermosa que eres.",
+            "Por lo detallista que eres.",
+            "Por la excelente persona que eres.",
+            "Por la forma en que demuestras tu amor.",
+            "Por tu hermosa sonrisa, que es perfecta.",
+            "Por tu rostro majestuoso.",
+            "Por tu cuerpo monumental.",
+            "Por tus caderas tan ardientes.",
+            "Por tus labios tan carnosos y deliciosos.",
+            "Por la forma en que me haces el amor.",
+            "Por la manera en que me miras cuando te hago mía.",
+            "Por tus tan excitantes gemidos.",
+            "Por tus hermosos ojos, que hacen perderme cada vez que te miro.",
+            "Por tu hermoso pelo, tan perfecto.",
+            "Por tus gafas, me fascina cómo te ves con ellas.",
+            "Por tus hermosos y gloriosos tatuajes.",
+            "Por tus pies tan lindos.",
+            "Por tus piernas, que me tienen loco y desesperado por acariciarlas siempre.",
+            "Por tus hermosos senos, que a mí me encantan.",
+            "Por la forma en que eres conmigo.",
+            "Por estar siempre para mí en cualquier momento y circunstancia.",
+            "Por aceptarme como soy.",
+            "Por, a pesar de que tuvieras más personas detrás de ti, haberme escogido a mí.",
+            "Por lo increíble que eres conmigo y con todo el mundo.",
+            "Por aceptar y querer a mi familia.",
+            "Por tu piel tan suave, que me fascina cuando está sobre la mía.",
+            "Por tus hermosas pestañas y cejas tan perfectas.",
+            "Por la manera en que me acaricias.",
+            "Por tus hermosos ronquidos, que me hacen sentir seguro.",
+            "Por la seguridad que me das y la confianza que transmites.",
+            "Por cuando te acuestas en mi pecho.",
+            "Por cuando dormimos juntos; no lo cambiaría por nada del mundo.",
+            "Por cuando me acompañas a todos lados; amo que seas un chicle, lo amo.",
+            "Por tus acciones y demostraciones de amor.",
+            "Por tu enojo tan expresivo; no lo cambiaría por nada, es tu esencia y me encanta.",
+            "Por tu inteligencia y tu manera de ver las cosas.",
+            "Por tu manera de amar a los niños; eso me hace estar seguro de que serás una excelente madre.",
+            "Por imaginarte un futuro conmigo.",
+            "Por dejarme entrar en tu vida, cuerpo y mente.",
+            "Por dejarme entrar hasta sentir tu alma mientras tú sentías la mía.",
+            "Por dejarme sembrar mi semilla en tu flor.",
+            "Por los besos, abrazos, caricias y mimos que me das.",
+            "Por maquillarme cuando te lo pedía; me encanta que me consientas.",
+            "Por cada noche juntos mientras nos hacíamos mascarillas.",
+            "Por la manera tan radiante y candente que eres; solo con verte o sentirte me excitas a un nivel incomprensible.",
+            "Por las salidas que hicimos y las que nos quedan por hacer.",
+            "Por cada momento tan especial que vivimos juntos.",
+            "Por tu amor hacia la arquitectura.",
+            "Por tu amor a The Weeknd.",
+            "Por tu amor a BTS.",
+            "Por todos los orgasmos que tuvimos y los que nos faltan por tener.",
+            "Por ser una excelente hija; amo que ames a tu mamá.",
+            "Por ser una excelente hermana; me encanta que quieras mucho a tus hermanos.",
+            "Por ser una excelente tía; ese amor que les das a los niños es divino.",
+            "Por ser la mejor novia del mundo; es increíble lo perfecta que eres.",
+            "Por tu belleza y tu aura tan petrificante.",
+            "Por tus ganas de vivir y de querer ser feliz.",
+            "Por escuchar la misma música que yo.",
+            "Por compartir tantas cosas.",
+            "Por haber visto Shingeki no Kyojin conmigo; ha sido lo más bello del mundo.",
+            "Por haber visto Breaking Bad; ¡diablos, cómo disfruté verla contigo!",
+            "Por regalarme lo de Breaking Bad; ha sido un detalle que cuidaré el resto de mi vida.",
+            "Por ser tú misma conmigo.",
+            "Por abrirte a mí y contarme todo lo que has vivido.",
+            "Por cada viernes y fin de semana, tan insuperables y bellos.",
+            "Por darlo todo por mí.",
+            "Por cada enojo que tuviste.",
+            "Por cada problema que tuvimos.",
+            "Por perdonarme mis cagadas.",
+            "Por no haber perdido la esperanza en mí.",
+            "Por lo trabajadora que eres; una mujer 'camelladora' y luchadora.",
+            "Por querer compartir conmigo, aun así si no te sintieras cómoda.",
+            "Por ser tan linda, tierna y adorable conmigo.",
+            "Por dejarme cuidar de ti.",
+            "Por escribirme todos los días.",
+            "Por preguntarme sin falta, todos los días, cómo estaba y cómo me había ido.",
+            "Por ser simplemente Laura.",
+            "Por dejarme conocer tu alma y tus demonios.",
+            "Por joderme, por molestarme; amo eso.",
+            "Por tu risa, tus carcajadas; son música y poesía para mis oídos.",
+            "Por aceptarme físicamente, a pesar de lo que te puedo brindar.",
+            "Por ser una maniática en la cama.",
+            "Por ser un diablo y un ángel en cualquier momento.",
+            "Por ser la mejor mujer del mundo.",
+            "Por hacerme esos postres tan exquisitos y deliciosos.",
+            "Por tratarme como un rey en tu casa y en todos lados.",
+            "Por presentarme desde el día uno a tu familia, unas personas maravillosas que quiero mucho.",
+            "Por darme a nuestra bebé grosera, Kimi; sin duda, el mejor detalle.",
+            "Por querer que yo sea el padre de tus hijos; créeme que seré el mejor papá del universo, estoy dispuesto a enseñarles todo el mundo.",
+            "Por dejar que te molestara; me encanta joderte de buena manera.",
+            "Por la conexión tan inseparable que tenemos.",
+            "Por cada charla profunda que hemos tenido.",
+            "Por cada sentimiento compartido.",
+            "Por hacerme mejorar y por motivarme.",
+            "Por cada segundo, minuto, día, mes y año que me sigues eligiendo.",
+            "Por hacerme la persona más feliz y alegre.",
+            "Por ser el amor de mi vida.",
+            "Por ser la mejor persona que he conocido y, por eso mismo, querer hacerlo todo contigo."
+        ];
+
+        // Reasons Button Functionality
+        const reasonBtn = document.getElementById('reason-btn');
+        const reasonText = document.getElementById('reason-text');
+        let usedReasons = [];
+
+        reasonBtn.addEventListener('click', () => {
+            if (usedReasons.length === reasons.length) {
+                usedReasons = []; // Reinicia si ya se mostraron todas
+            }
+
+            let newReason;
+            do {
+                newReason = reasons[Math.floor(Math.random() * reasons.length)];
+            } while (usedReasons.includes(newReason));
+            
+            usedReasons.push(newReason);
+            
+            // Animate text change
+            reasonText.style.opacity = '0';
+            setTimeout(() => {
+                reasonText.textContent = newReason;
+                reasonText.style.opacity = '1';
+            }, 300);
+        });
+
+        // Scroll Animations
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            calculateDays();
+            handleScrollAnimations();
+            
+            window.addEventListener('scroll', handleScrollAnimations);
+        });
+
+        // QR Code Generation
+        function generateQR() {
+            const currentURL = window.location.href;
+            const qrCodeURL = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentURL)}`;
+            
+            const qrContainer = document.getElementById('qr-code');
+            qrContainer.innerHTML = `<img src="${qrCodeURL}" alt="QR Code" style="width: 200px; height: 200px;">`;
+        }
+
+        // Download QR Code
+        function downloadQR() {
+            const qrImage = document.querySelector('#qr-code img');
+            if (qrImage) {
+                const link = document.createElement('a');
+                link.download = 'nuestra-historia-qr.png';
+                link.href = qrImage.src;
+                link.click();
+            }
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            calculateDays();
+            handleScrollAnimations();
+            generateQR(); // Generate QR code
+            
+            window.addEventListener('scroll', handleScrollAnimations);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

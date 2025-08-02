@@ -1,0 +1,49 @@
+📸 GUÍA DE FOTOS PARA TU PÁGINA WEB ROMÁNTICA
+
+Para que tu página web se vea perfecta, necesitas las siguientes fotos:
+
+1. FOTO PRINCIPAL (foto-principal.jpg)
+   - La mejor foto que tengan juntos
+   - Idealmente una foto donde ambos se vean felices
+   - Formato: JPG o PNG
+   - Tamaño recomendado: mínimo 400x400 píxeles
+   - Se mostrará como un círculo en la parte superior
+
+2. RECUERDO 1 (recuerdo1.jpg)
+   - Foto del día que se conocieron
+   - O su primera foto juntos
+   - Descripción: "El día que nos conocimos..."
+
+3. RECUERDO 2 (recuerdo2.jpg)
+   - Foto de su primer viaje juntos
+   - O un momento especial que recuerden
+   - Descripción: "Nuestro primer viaje juntos..."
+
+4. RECUERDO 3 (recuerdo3.jpg)
+   - Foto de su primer San Valentín
+   - O un aniversario especial
+   - Descripción: "Nuestro primer San Valentín juntos..."
+
+📋 PASOS PARA PREPARAR LAS FOTOS:
+
+1. Selecciona las mejores fotos que tengan juntos
+2. Renómbralas exactamente como se indica arriba
+3. Asegúrate de que estén en formato JPG o PNG
+4. Colócalas en la misma carpeta que el archivo index.html
+5. Verifica que los nombres coincidan exactamente
+
+💡 CONSEJOS:
+- Usa fotos con buena calidad (no muy pixeladas)
+- Elige fotos donde ambos se vean felices
+- Si no tienes una foto específica para algún recuerdo, usa la que más te guste
+- Puedes agregar más fotos editando el código HTML
+
+🎯 EJEMPLO DE ESTRUCTURA DE CARPETA:
+```
+tu-carpeta/
+├── index.html
+├── foto-principal.jpg
+├── recuerdo1.jpg
+├── recuerdo2.jpg
+└── recuerdo3.jpg
+``` 
